@@ -1,9 +1,7 @@
-# S06: quy trình và vòng sửa lỗi có giới hạn
+# S07: phiên bản và phát hành `pytest-case-writer`
 
-- [SKILL.md](.agents/skills/pytest-case-writer/SKILL.md): các bước đánh số, điểm quyết định, điểm dừng, `max_retries = 3`.
-- [evidence/fail-fix-pass.log](evidence/fail-fix-pass.log): cài một test sai, agent sửa và pass.
-- [evidence/stop-and-report.log](evidence/stop-and-report.log): cài lỗi trong `app/`, agent dừng và báo.
-
-Chạy lại: `python evidence/run_loop.py` (cần Claude Code).
-
-Giới hạn: `max_retries` là chỉ dẫn trong SKILL.md, không có cơ chế đếm cứng; chưa thử trường hợp dùng hết 3 lượt.
+- Owner, version, ngày review: frontmatter của [SKILL.md](.agents/skills/pytest-case-writer/SKILL.md)
+- Chính sách ngừng dùng: [LIFECYCLE.md](.agents/skills/pytest-case-writer/LIFECYCLE.md)
+- [CHANGELOG.md](CHANGELOG.md)
+- Kết quả eval trước/sau: [eval/results/review-1.1.0.md](eval/results/review-1.1.0.md)
+- Thay đổi 1.1.0: nhánh `release/1.1.0` so với `main`

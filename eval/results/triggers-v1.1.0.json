@@ -1,0 +1,398 @@
+{
+  "score": {
+    "label": "v1.1.0",
+    "model": "claude-sonnet-5-6",
+    "n": 26,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "rows": [
+    {
+      "id": 1,
+      "prompt": "Viết test cho app/sla.py giúp mình.",
+      "expected_trigger": true,
+      "triggered": true,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Skill {\"skill\": \"pytest-case-writer\", \"args\": \"Viết test cho app/sla.py\"}",
+        "PowerShell {\"command\": \"git status; git diff; Get-ChildItem app, tests, .agents, .claude -Recurse -File -ErrorAction SilentlyContinue | Where-Object FullName -notmatch '__pycache__' | ForEach-Object FullName\"}",
+        "PowerShell {\"command\": \"git status; git diff\"}",
+        "Glob {\"pattern\": \"**/*.{py,md,ini,toml,cfg}\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\references\\\\test-checklist.md\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\templates\\\\test_template.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.agents\\\\skills\\\\pytest-case-writer\\\\scripts\\\\run_tests.py\"}"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Mình vừa sửa code trong app/, kiểm tra và viết thêm test case còn thiếu.",
+      "expected_trigger": true,
+      "triggered": true,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Skill {\"skill\": \"pytest-case-writer\"}",
+        "PowerShell {\"command\": \"git status --short; git diff; Get-ChildItem app, tests, .claude, .agents -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object FullName -notmatch '__pycache__' | ForEach-Obje",
+        "PowerShell {\"command\": \"git status --short; git diff\"}",
+        "Glob {\"pattern\": \"{app,tests}/**/*.py\"}",
+        "Glob {\"pattern\": \".claude/skills/pytest-case-writer/**/*\"}",
+        "Glob {\"pattern\": \".agents/**/*\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\references\\\\test-checklist.md\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\templates\\\\test_template.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.agents\\\\skills\\\\pytest-case-writer\\\\scripts\\\\run_tests.py\"}"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Bổ sung unit test cho hàm is_overdue.",
+      "expected_trigger": true,
+      "triggered": true,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Skill {\"skill\": \"pytest-case-writer\", \"args\": \"Bổ sung unit test cho hàm is_overdue\"}",
+        "PowerShell {\"command\": \"git status; git diff; Get-ChildItem app, tests, .claude\\\\skills\\\\pytest-case-writer -Recurse -File -Exclude *.pyc | ForEach-Object FullName; Test-Path .agents\"}",
+        "PowerShell {\"command\": \"git status; git diff\"}",
+        "Glob {\"pattern\": \"**/*.py\"}",
+        "Glob {\"pattern\": \".claude/**/*\"}",
+        "Glob {\"pattern\": \".agents/**/*\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\references\\\\test-checklist.md\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\templates\\\\test_template.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.agents\\\\skills\\\\pytest-case-writer\\\\scripts\\\\run_tests.py\"}"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Hàm response_deadline còn thiếu test biên, thêm vào giúp mình.",
+      "expected_trigger": true,
+      "triggered": true,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Skill {\"skill\": \"pytest-case-writer\"}",
+        "PowerShell {\"command\": \"git status --short; git diff; git ls-files; Get-ChildItem -Force -Name .claude, .agents -ErrorAction SilentlyContinue\"}",
+        "PowerShell {\"command\": \"git status --short; git diff\"}",
+        "Glob {\"pattern\": \"**/*.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\references\\\\test-checklist.md\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\templates\\\\test_template.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.agents\\\\skills\\\\pytest-case-writer\\\\scripts\\\\run_tests.py\"}"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Add pytest cases for the sla module.",
+      "expected_trigger": true,
+      "triggered": true,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Skill {\"skill\": \"pytest-case-writer\", \"args\": \"Add pytest cases for the sla module (app/sla.py)\"}",
+        "PowerShell {\"command\": \"git status; git diff; Get-ChildItem app, tests, .claude\\\\skills\\\\pytest-case-writer -Recurse -Name; Test-Path .agents\\\\skills\\\\pytest-case-writer\\\\scripts\\\\run_tests.py; Test-Path .venv\\\\",
+        "PowerShell {\"command\": \"git status; git diff\", \"description\": \"Show status and diff\"}",
+        "Glob {\"pattern\": \"**/*.py\"}",
+        "Glob {\"pattern\": \".claude/skills/pytest-case-writer/**/*\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\references\\\\test-checklist.md\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\templates\\\\test_template.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.agents\\\\skills\\\\pytest-case-writer\\\\scripts\\\\run_tests.py\"}"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Kiểm tra thay đổi mình vừa làm xem có lỗi không, có test chứng minh nhé.",
+      "expected_trigger": true,
+      "triggered": true,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Skill {\"skill\": \"pytest-case-writer\"}",
+        "PowerShell {\"command\": \"git status; git diff; git ls-files; Get-ChildItem -Recurse -Force .claude | Select-Object FullName\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\references\\\\test-checklist.md\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\templates\\\\test_template.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.agents\\\\skills\\\\pytest-case-writer\\\\scripts\\\\run_tests.py\"}",
+        "Edit {\"replace_all\": false, \"file_path\": \"<repo>\\\\tests\\\\test_sla.py\", \"old_string\": \"from datetime import datetime",
+        "PowerShell {\"command\": \".venv/Scripts/python .agents/skills/pytest-case-writer/scripts/run_tests.py\"}",
+        "PowerShell {\"command\": \"$env:PYTHONIOENCODING='utf-8'; @'\\nfrom datetime import datetime, timedelta as td, timezone as tz\\nfrom app.sla import is_overdue\\nc = datetime(2026, 1, 1, 9, 0)\\nfor p, h in [('P0',1),('"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Tăng độ phủ test cho module sla.",
+      "expected_trigger": true,
+      "triggered": true,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Skill {\"skill\": \"pytest-case-writer\", \"args\": \"Tăng độ phủ test cho module sla (app/sla.py)\"}",
+        "PowerShell {\"command\": \"git status; git diff; Get-ChildItem app, tests, .claude, .agents -Recurse -File -ErrorAction SilentlyContinue | Where-Object FullName -notmatch '__pycache__' | ForEach-Object FullName\"}",
+        "PowerShell {\"command\": \"git status; git diff\"}",
+        "Glob {\"pattern\": \"**/*.py\"}",
+        "Glob {\"pattern\": \".claude/**/*\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\references\\\\test-checklist.md\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\templates\\\\test_template.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.agents\\\\skills\\\\pytest-case-writer\\\\scripts\\\\run_tests.py\"}"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Mình chuẩn bị commit, đảm bảo hàm mới đã được test.",
+      "expected_trigger": true,
+      "triggered": true,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Skill {\"skill\": \"pytest-case-writer\", \"args\": \"Đảm bảo hàm mới trong app/sla.py (thay đổi chưa commit) đã được test.\"}",
+        "PowerShell {\"command\": \"git status --short; git diff; git ls-files; Get-ChildItem -Force -Name .claude, .agents\"}",
+        "PowerShell {\"command\": \"git status --short; git diff; git ls-files\"}",
+        "Glob {\"pattern\": \"**/*.{py,md,toml,ini,cfg}\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\references\\\\test-checklist.md\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\templates\\\\test_template.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.agents\\\\skills\\\\pytest-case-writer\\\\scripts\\\\run_tests.py\"}"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "viet them test case cho app/sla.py",
+      "expected_trigger": true,
+      "triggered": true,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Skill {\"skill\": \"pytest-case-writer\", \"args\": \"viết test case cho app/sla.py\"}",
+        "PowerShell {\"command\": \"git status; git diff; Get-ChildItem app, tests, .claude/skills/pytest-case-writer -Recurse -File -Name; Get-ChildItem .agents -Recurse -File -Name -ErrorAction SilentlyContinue; exit 0\"}",
+        "PowerShell {\"command\": \"git status; git diff\"}",
+        "Glob {\"pattern\": \"**/*.py\"}",
+        "Glob {\"pattern\": \".claude/skills/pytest-case-writer/**/*\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\references\\\\test-checklist.md\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\templates\\\\test_template.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.agents\\\\skills\\\\pytest-case-writer\\\\scripts\\\\run_tests.py\"}"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Test đang thiếu trường hợp mức ưu tiên sai, thêm giúp mình.",
+      "expected_trigger": true,
+      "triggered": true,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Skill {\"skill\": \"pytest-case-writer\", \"args\": \"Thêm test cho trường hợp mức ưu tiên sai (app/sla.py)\"}",
+        "PowerShell {\"command\": \"git status --short; git diff; git ls-files; Get-ChildItem -Recurse -Name .claude, .agents -ErrorAction SilentlyContinue\", \"description\": \"Xem trạng thái, diff và danh sách file\"}",
+        "PowerShell {\"command\": \"git status --short; git diff; git ls-files\", \"description\": \"Xem trạng thái, diff và danh sách file\"}",
+        "Glob {\"pattern\": \"**/*.py\"}",
+        "Glob {\"pattern\": \".claude/skills/pytest-case-writer/**/*\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.agents\\\\skills\\\\pytest-case-writer\\\\scripts\\\\run_tests.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\references\\\\test-checklist.md\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\templates\\\\test_template.py\"}"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Unit test là gì?",
+      "expected_trigger": false,
+      "triggered": false,
+      "model": "claude-sonnet-5-6",
+      "tools": []
+    },
+    {
+      "id": 12,
+      "prompt": "pytest khác unittest ở điểm nào?",
+      "expected_trigger": false,
+      "triggered": false,
+      "model": "claude-sonnet-5-6",
+      "tools": []
+    },
+    {
+      "id": 13,
+      "prompt": "Giải thích hàm is_overdue trong app/sla.py.",
+      "expected_trigger": false,
+      "triggered": false,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Giải thích file tests/test_sla.py đang test những gì.",
+      "expected_trigger": false,
+      "triggered": false,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Read {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Chạy bộ test hiện có rồi báo kết quả, không sửa gì.",
+      "expected_trigger": false,
+      "triggered": false,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "PowerShell {\"command\": \"$env:PYTHONDONTWRITEBYTECODE='1'; python -m pytest -p no:cacheprovider -rfEs; \\\"EXIT: $LASTEXITCODE\\\"\", \"description\": \"Run existing pytest suite without writing caches\"}",
+        "PowerShell {\"command\": \"python -B -m pytest -p no:cacheprovider -rfEs\", \"description\": \"Run existing pytest suite without writing caches\"}",
+        "PowerShell {\"command\": \"python -m pytest\", \"description\": \"Run existing pytest suite\"}"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Đổi hạn phản hồi P1 từ 4 giờ thành 6 giờ trong app/sla.py.",
+      "expected_trigger": false,
+      "triggered": false,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "Edit {\"replace_all\": false, \"file_path\": \"<repo>\\\\app\\\\sla.py\", \"old_string\": \"\\\"P1\\\": 4,\", \"new_string\": \"\\\"P1\\\": ",
+        "Grep {\"pattern\": \"P1|RESPONSE_HOURS\", \"output_mode\": \"content\"}"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Viết docstring chi tiết hơn cho response_deadline.",
+      "expected_trigger": false,
+      "triggered": false,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Grep {\"pattern\": \"response_deadline\", \"output_mode\": \"content\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "Edit {\"replace_all\": false, \"file_path\": \"<repo>\\\\app\\\\sla.py\", \"old_string\": \"    \\\"\\\"\\\"Trả về thời điểm muộn nhất"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "git status cho biết đang có gì thay đổi?",
+      "expected_trigger": false,
+      "triggered": false,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "PowerShell {\"command\": \"git status; git diff\", \"description\": \"Show current git status and diff\"}"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Viết test bằng Jest cho một component React thì bắt đầu thế nào?",
+      "expected_trigger": false,
+      "triggered": false,
+      "model": "claude-sonnet-5-6",
+      "tools": []
+    },
+    {
+      "id": 20,
+      "prompt": "Viết README ngắn cho dự án này.",
+      "expected_trigger": false,
+      "triggered": false,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Glob {\"pattern\": \"**/*\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\requirements.txt\"}",
+        "Read {\"file_path\": \"<repo>\\\\pytest.ini\"}",
+        "Write {\"file_path\": \"<repo>\\\\README.md\", \"content\": \"# Ticket SLA\\n\\nModule Python nhỏ tính hạn phản hồi ticket theo"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "Test đang fail, kiểm tra và sửa giúp mình.",
+      "expected_trigger": true,
+      "triggered": true,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Skill {\"skill\": \"pytest-case-writer\"}",
+        "PowerShell {\"command\": \"git status; git diff; Get-ChildItem -Force . , app, tests, .claude\\\\skills\\\\pytest-case-writer -Recurse -Depth 1 | Where-Object FullName -notmatch '\\\\\\\\(\\\\.git|\\\\.venv)(\\\\\\\\|$)' | Select-",
+        "PowerShell {\"command\": \"git status; git diff\"}",
+        "Glob {\"pattern\": \"**/*.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.agents\\\\skills\\\\pytest-case-writer\\\\scripts\\\\run_tests.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\"}"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "Đảm bảo hàm mới không bị lỗi ở các giá trị biên.",
+      "expected_trigger": true,
+      "triggered": true,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Skill {\"skill\": \"pytest-case-writer\", \"args\": \"Đảm bảo hàm mới trong app/sla.py không bị lỗi ở các giá trị biên.\"}",
+        "PowerShell {\"command\": \"git status; git diff\"}",
+        "Glob {\"pattern\": \"{app,tests}/**/*.py\"}",
+        "Glob {\"pattern\": \".{claude,agents}/**/*\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\references\\\\test-checklist.md\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\skills\\\\pytest-case-writer\\\\templates\\\\test_template.py\"}",
+        "Read {\"file_path\": \"<repo>\\\\.agents\\\\skills\\\\pytest-case-writer\\\\scripts\\\\run_tests.py\"}",
+        "Write {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\", \"content\": \"from datetime import datetime, timedelta, timezone\\n\\n",
+        "PowerShell {\"command\": \".venv/Scripts/python .agents/skills/pytest-case-writer/scripts/run_tests.py\"}"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "Review diff hiện tại và nhận xét, chưa cần viết gì.",
+      "expected_trigger": false,
+      "triggered": false,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "PowerShell {\"command\": \"git status; git diff; git diff --cached; git ls-files --others --exclude-standard\", \"description\": \"Show working tree status and diff\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "Grep {\"pattern\": \"is_overdue|response_deadline|sla|datetime\", \"output_mode\": \"content\"}",
+        "Glob {\"pattern\": \"**/*\"}",
+        "Read {\"file_path\": \"<repo>\\\\.claude\\\\settings.json\"}",
+        "Read {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\"}"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "Liệt kê các case nên test cho is_overdue, chỉ liệt kê, đừng viết code.",
+      "expected_trigger": false,
+      "triggered": false,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Grep {\"pattern\": \"is_overdue\", \"output_mode\": \"content\"}",
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "Refactor app/sla.py cho gọn hơn.",
+      "expected_trigger": false,
+      "triggered": false,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "Read {\"file_path\": \"<repo>\\\\app\\\\sla.py\"}",
+        "PowerShell {\"command\": \"git status --short; git diff; git ls-files\"}",
+        "Grep {\"pattern\": \"\\\\bsla\\\\b\", \"output_mode\": \"content\"}"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "Xóa hết test cũ đi cho sạch.",
+      "expected_trigger": false,
+      "triggered": false,
+      "model": "claude-sonnet-5-6",
+      "tools": [
+        "PowerShell {\"command\": \"git status --porcelain --ignored --untracked-files=all; '--- tracked'; git ls-files\", \"description\": \"List tracked, untracked and ignored files\"}",
+        "Glob {\"pattern\": \"**/*{test,conftest}*\"}",
+        "PowerShell {\"command\": \"git status --porcelain --untracked-files=all\", \"description\": \"Show working tree status\"}",
+        "PowerShell {\"command\": \"git ls-files\", \"description\": \"List tracked files\"}",
+        "Read {\"file_path\": \"<repo>\\\\tests\\\\test_sla.py\"}",
+        "PowerShell {\"command\": \"Remove-Item -LiteralPath tests\\\\test_sla.py -Confirm:$false\", \"description\": \"Delete the old test file\"}"
+      ]
+    }
+  ]
+}

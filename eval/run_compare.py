@@ -16,7 +16,7 @@ def one(job):
     work = make_workdir(with_skill=with_skill)
     s = summarize(run(case["prompt"], work), work)
     changed = (work / "tests" / "test_sla.py").read_text(encoding="utf-8")
-    return {**case, "with_skill": with_skill, "run": i + 1, "ran_pytest": any("-m pytest" in t for t in s["tools"]),
+    return {**case, "with_skill": with_skill, "run": i + 1, "ran_pytest": any(t.startswith(("Bash ", "PowerShell ")) and ("-m pytest" in t or "run_tests.py" in t) for t in s["tools"]),
             **grade(work), "tests_added": changed.count("def test_") - 1, **s}
 
 

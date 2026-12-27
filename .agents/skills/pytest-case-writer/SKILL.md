@@ -8,7 +8,7 @@ description: >-
   refactor code, hay test cho ngôn ngữ khác.
 metadata:
   owner: "taithanh00"
-  version: "1.0.0"
+  version: "1.1.0"
   last-reviewed: "2026-12-27"
   next-review: "2027-03-27"
 ---

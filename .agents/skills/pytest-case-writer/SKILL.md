@@ -16,7 +16,9 @@ description: >-
 2. Đọc module và file test tương ứng `tests/test_<module>.py`.
 3. Đọc [references/test-checklist.md](references/test-checklist.md), rồi liệt kê các case còn thiếu.
 4. Viết test theo mẫu [templates/test_template.py](templates/test_template.py). Thêm vào file test, không xóa test cũ.
-5. Chạy `.venv/Scripts/python -m pytest -q` (Linux/macOS: `.venv/bin/python -m pytest -q`).
+5. Chạy test **chỉ qua script** (Linux/macOS: thay bằng `.venv/bin/python`):
+   `.venv/Scripts/python .agents/skills/pytest-case-writer/scripts/run_tests.py tests/test_<module>.py`
+   Bỏ đối số để chạy cả bộ. Script từ chối (mã 2) thì báo lại, không tìm cách chạy đường khác.
 6. Báo cáo: các case đã thêm và output thật của pytest.
 
 ## Giới hạn

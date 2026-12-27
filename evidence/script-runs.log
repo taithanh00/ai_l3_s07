@@ -1,0 +1,13 @@
+$ .venv/Scripts/python .agents/skills/pytest-case-writer/scripts/run_tests.py tests/test_sla.py
+...................                                                      [100%]
+19 passed in 0.04s
+[exit 0]
+$ .venv/Scripts/python .agents/skills/pytest-case-writer/scripts/run_tests.py app/sla.py
+TỪ CHỐI: chỉ chạy file trong tests/: app/sla.py
+[exit 2]
+$ .venv/Scripts/python .agents/skills/pytest-case-writer/scripts/run_tests.py ../outside.py
+TỪ CHỐI: chỉ chạy file trong tests/: ../outside.py
+[exit 2]
+$ .venv/Scripts/python .agents/skills/pytest-case-writer/scripts/run_tests.py --co
+TỪ CHỐI: không nhận tùy chọn dòng lệnh: --co
+[exit 2]

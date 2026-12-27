@@ -1,7 +1,6 @@
-# S03: kiểm thử và an toàn cho `pytest-case-writer`
+# S05: script cố định và quyền cho `pytest-case-writer`
 
-- Dữ liệu trigger (26 prompt): [eval/skill_triggers.jsonl](eval/skill_triggers.jsonl)
-- Bảng trước/sau và rà soát script: [eval/results/compare.md](eval/results/compare.md)
-- Cách chấm: [eval/grade.py](eval/grade.py)
-
-Chạy lại: `python -m venv .venv; .venv\Scripts\python -m pip install -r requirements.txt; python eval\run_compare.py 1` (cần Claude Code).
+- Script: [run_tests.py](.agents/skills/pytest-case-writer/scripts/run_tests.py)
+- Log 1 đầu vào được nhận, 3 bị từ chối: [evidence/script-runs.log](evidence/script-runs.log)
+- Phiên agent chạy test qua script: [evidence/agent-run.json](evidence/agent-run.json)
+- Bảng quyền: [PERMISSIONS.md](PERMISSIONS.md), thử luật chặn: [evidence/deny-run.json](evidence/deny-run.json)

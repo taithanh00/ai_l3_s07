@@ -48,6 +48,9 @@ def make_workdir(with_skill=True, tests=TEST_START, sla=SLA_FULL):
     if with_skill:
         for base in (".agents", ".claude"):
             shutil.copytree(ROOT / ".agents" / "skills" / SKILL, work / base / "skills" / SKILL)
+    if (ROOT / ".claude" / "settings.json").is_file():
+        (work / ".claude").mkdir(exist_ok=True)
+        shutil.copy(ROOT / ".claude" / "settings.json", work / ".claude" / "settings.json")
     subprocess.run(["cmd", "/c", "mklink", "/J", str(work / ".venv"), str(ROOT / ".venv")],
                    check=True, capture_output=True)
     _git(work, "init", "-q")

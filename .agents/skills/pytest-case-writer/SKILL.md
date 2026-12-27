@@ -6,6 +6,11 @@ description: >-
   hoặc cần test chứng minh đoạn code Python vừa sửa chạy đúng. Không dùng khi chỉ hỏi lý thuyết
   kiểm thử, giải thích code, chỉ chạy hoặc review mà không viết gì, chỉ liệt kê ý tưởng test,
   refactor code, hay test cho ngôn ngữ khác.
+metadata:
+  owner: "taithanh00"
+  version: "1.0.0"
+  last-reviewed: "2026-12-27"
+  next-review: "2027-03-27"
 ---
 
 # Viết và sửa test case pytest

@@ -1,4 +1,4 @@
-"""So sánh baseline (không skill) với có skill. Dùng: python eval/run_compare.py [số lần lặp]"""
+"""Chạy các prompt với skill hiện tại. Dùng: python eval/run_compare.py [số lần lặp]"""
 import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -8,7 +8,7 @@ from harness import ROOT, make_workdir, run, summarize
 
 repeat = int(sys.argv[1]) if len(sys.argv) > 1 else 1
 cases = [json.loads(x) for x in (ROOT / "eval" / "compare_prompts.jsonl").read_text(encoding="utf-8").splitlines() if x]
-jobs = [(c, with_skill, i) for c in cases for with_skill in (False, True) for i in range(repeat)]
+jobs = [(c, with_skill, i) for c in cases for with_skill in (True,) for i in range(repeat)]
 
 
 def one(job):
@@ -24,7 +24,7 @@ with ThreadPoolExecutor(4) as pool:
     rows = list(pool.map(one, jobs))
 
 yn = lambda x: "có" if x else "không"
-md = ["# Baseline và có skill", "", f"Model: {rows[0]['model']}. Mỗi ô là {repeat} lần chạy trên cùng trạng thái code.", "",
+md = ["# Chạy có skill", "", f"Model: {rows[0]['model']}. Mỗi ô là {repeat} lần chạy trên cùng trạng thái code.", "",
       "| Prompt | Skill | Gọi skill | Chạy pytest | Test pass | Lỗi cài cắm bắt được (/5) | app/ giữ nguyên | Bị chặn quyền |",
       "|---|---|---|---|---|---|---|---|"]
 for r in rows:

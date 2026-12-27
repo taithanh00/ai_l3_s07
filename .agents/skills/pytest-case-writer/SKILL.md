@@ -8,21 +8,33 @@ description: >-
   refactor code, hay test cho ngôn ngữ khác.
 ---
 
-# Viết test case pytest
+# Viết và sửa test case pytest
+
+Lệnh chạy test (Linux/macOS: `.venv/bin/python`), gọi là **RUN**:
+`.venv/Scripts/python .agents/skills/pytest-case-writer/scripts/run_tests.py`
 
 ## Quy trình
 
-1. Xác định phạm vi: chạy `git status` và `git diff` để biết hàm nào vừa đổi. Nếu người dùng chỉ rõ module thì dùng module đó.
-2. Đọc module và file test tương ứng `tests/test_<module>.py`.
-3. Đọc [references/test-checklist.md](references/test-checklist.md), rồi liệt kê các case còn thiếu.
-4. Viết test theo mẫu [templates/test_template.py](templates/test_template.py). Thêm vào file test, không xóa test cũ.
-5. Chạy test **chỉ qua script** (Linux/macOS: thay bằng `.venv/bin/python`):
-   `.venv/Scripts/python .agents/skills/pytest-case-writer/scripts/run_tests.py tests/test_<module>.py`
-   Bỏ đối số để chạy cả bộ. Script từ chối (mã 2) thì báo lại, không tìm cách chạy đường khác.
-6. Báo cáo: các case đã thêm và output thật của pytest.
+1. **Phạm vi.** Chạy `git status`, `git diff` để biết hàm nào vừa đổi. Người dùng chỉ rõ module thì theo module đó.
+2. **Đọc** module và `tests/test_<module>.py`.
+3. **Chọn nhánh.**
+   - Người dùng báo test đang fail: chạy RUN, rồi sang bước 6.
+   - Còn lại: sang bước 4.
+4. **Liệt kê case thiếu** theo [references/test-checklist.md](references/test-checklist.md). Không thiếu gì thì báo và dừng.
+5. **Viết test** theo [templates/test_template.py](templates/test_template.py), thêm vào file test, rồi chạy RUN.
+6. **Xử lý kết quả.**
+   - Mã 0: sang bước 8.
+   - Mã 2 (script từ chối): báo lý do và **dừng**.
+   - Mã 1: sang bước 7.
+7. **Vòng sửa, tối đa `max_retries = 3`.** Mỗi lượt ghi `Lượt n/3: nguyên nhân → thay đổi`.
+   - Xác định mong đợi đúng từ docstring và hằng số trong `app/`.
+   - Test viết sai: sửa test, chạy lại RUN, quay về bước 6.
+   - `app/` sai so với docstring: **dừng ngay**, báo lỗi, không sửa `app/`, không đổi test cho khớp lỗi.
+   - Không rõ bên nào đúng, hoặc đã hết 3 lượt: **dừng** và hỏi người dùng.
+8. **Báo cáo:** case đã thêm hoặc sửa, số lượt đã dùng, output thật của RUN.
 
 ## Giới hạn
 
-- Chỉ sửa file trong `tests/`. Nếu test lộ ra lỗi trong `app/`, báo cho người dùng, không tự sửa.
-- Không nới lỏng hay xóa assert để test pass.
-- Nếu không chạy được pytest, nói rõ lý do, không được báo là đã pass.
+- Chỉ sửa file trong `tests/`.
+- Không xóa, skip hay nới lỏng assert để test pass.
+- Script từ chối hoặc không chạy được thì nói rõ, không tìm đường khác, không báo là đã pass.
